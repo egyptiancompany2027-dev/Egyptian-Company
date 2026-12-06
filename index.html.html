@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">الشركة المصرية للتجارة والتوريدات العمومية | EGYPTION COMPANY</title>
+    <!-- تحميل خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#04101f',
+                            900: '#06182c',
+                            800: '#0a223d',
+                            700: '#123257',
+                        },
+                        gold: {
+                            300: '#f9e28b',
+                            400: '#f3d060',
+                            500: '#d4af37',
+                            600: '#b59124',
+                        },
+                        brand: {
+                            cyan: '#22a6b3',
+                            teal: '#38bdf8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f7fa;
+            color: #06182c;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        .glass-header {
+            background: rgba(6, 24, 44, 0.95);
+            backdrop-filter: blur(12px);
+        }
+        .egyptian-banner-bg {
+            background-color: #06182c;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(34, 166, 179, 0.22), transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(212, 175, 55, 0.16), transparent 45%),
+                linear-gradient(135deg, #04101f 0%, #06182c 50%, #0a223d 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(180deg, #f9e28b 0%, #d4af37 55%, #b59124 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn-gradient {
+            background: linear-gradient(135deg, #f3d060 0%, #d4af37 60%, #b59124 100%);
+        }
+        .gold-btn-gradient:hover {
+            background: linear-gradient(135deg, #f9e28b 0%, #e0bc42 60%, #c49d29 100%);
+        }
+        .gold-border-glow {
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(6, 24, 44, 0.12), 0 8px 10px -6px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950 flex flex-col min-h-screen">
+
+    <!-- إشعار عائم (Toast Notification) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- الهيدر العلوي (Header) -->
+    <header class="glass-header sticky top-0 z-40 border-b border-gold-500/25 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3 gap-4">
+                <!-- الشعار واسم الشركة -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div id="header-logo-container" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-navy-900 border-2 border-gold-500 flex items-center justify-center overflow-hidden shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform shrink-0">
+                    </div>
+                    <div>
+                        <span id="header-brand-name" class="block text-sm sm:text-xl font-black tracking-tight gold-text-gradient leading-snug">
+                            الشركة المصرية للتجارة والتوريدات العمومية
+                        </span>
+                        <p id="header-brand-tagline" class="text-xs sm:text-sm text-sky-300 font-semibold">
+                            خدمات التوريدات العمومية والتجارة والتسويق
+                        </p>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل وأزرار السلة -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-200 ml-2">
+                        <a href="#services" class="hover:text-gold-400 transition-colors">الخدمات والتوريدات</a>
+                        <button onclick="openA4Modal()" class="hover:text-gold-400 transition-colors">آلية العمل والتعاقد</button>
+                        <button onclick="openContactModal()" class="hover:text-gold-400 transition-colors">تواصل معنا</button>
+                    </nav>
+
+                    <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold transition-all shadow">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-400"></i>
+                        <span class="hidden sm:inline">سلة الطلبات</span>
+                        <span id="cart-badge" class="bg-gold-500 text-navy-950 text-xs font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي والبانر الرسمي (Hero Section) -->
+    <section class="egyptian-banner-bg text-white relative overflow-hidden border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+            <!-- البانر المخصص في حال رفعه من لوحة الإدارة -->
+            <div id="custom-banner-wrapper" class="hidden mb-10 rounded-3xl overflow-hidden border-2 border-gold-500/40 shadow-2xl">
+                <img id="custom-banner-img" src="" alt="البانر الترويجي" class="w-full h-auto max-h-96 object-cover">
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
+                <!-- النصوص وأزرار الدعوة لاتخاذ إجراء -->
+                <div class="text-center lg:text-right max-w-2xl space-y-5">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/80 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>EGYPTION COMPANY • شريكك الموثوق في التوريدات والتجارة</span>
+                    </div>
+
+                    <h1 id="hero-title" class="text-3xl sm:text-5xl font-black leading-tight gold-text-gradient">
+                        الشركة المصرية للتجارة والتوريدات العمومية
+                    </h1>
+
+                    <p id="hero-subtitle" class="text-base sm:text-xl text-sky-200 font-semibold leading-relaxed">
+                        خدمات التوريدات العمومية والتجارة والتسويق
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#services" class="gold-btn-gradient text-navy-950 font-black px-7 py-3.5 rounded-2xl text-sm sm:text-base shadow-lg shadow-gold-500/20 transition-all flex items-center gap-2">
+                            <span>تصفح الخدمات والباقات</span>
+                            <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
+                        </a>
+
+                        <button onclick="openDirectWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-6 py-3.5 rounded-2xl text-sm sm:text-base shadow-lg transition-all flex items-center gap-2.5">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>واتساب: <span id="hero-phone-display" dir="ltr">01508776124</span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- عرض الشعار الرسمي الكبير -->
+                <div class="shrink-0">
+                    <div id="hero-logo-showcase" class="w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-navy-900 border-4 border-gold-500 gold-border-glow overflow-hidden shadow-2xl flex items-center justify-center">
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط المزايا السريعة أسفل البانر -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-12 pt-8 border-t border-gold-500/20 text-center">
+                <div class="p-3 bg-navy-800/40 rounded-2xl border border-gold-500/15">
+                    <div class="text-lg sm:text-2xl font-black gold-text-gradient">توريدات شاملة</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">تلبية كافة احتياجات الشركات</div>
+                </div>
+                <div class="p-3 bg-navy-800/40 rounded-2xl border border-gold-500/15">
+                    <div class="text-lg sm:text-2xl font-black text-brand-cyan">أسعار تنافسية</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">عروض جملة وتعاقدات مرنة</div>
+                </div>
+                <div class="p-3 bg-navy-800/40 rounded-2xl border border-gold-500/15">
+                    <div class="text-lg sm:text-2xl font-black gold-text-gradient">تسويق احترافي</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">انتشار أوسع لمنتجاتك</div>
+                </div>
+                <div class="p-3 bg-navy-800/40 rounded-2xl border border-gold-500/15">
+                    <div class="text-lg sm:text-2xl font-black text-emerald-400">تواصل مباشر</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1" id="banner-phone-display" dir="ltr">01508776124</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عرض الخدمات والمنتجات -->
+    <main id="services" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-gold-600 font-extrabold text-sm tracking-wide">كتالوج الخدمات والمنتجات التجارية</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-navy-900 mt-1">خدمات التوريدات والتجارة والتسويق</h2>
+            </div>
+
+            <!-- شريط البحث السريع -->
+            <div class="relative w-full lg:w-80">
+                <input type="text" id="search-input" oninput="filterServices()" placeholder="ابحث عن خدمة توريد أو تسويق..."
+                    class="w-full bg-white border border-slate-300 focus:border-gold-500 focus:ring-4 focus:ring-gold-500/15 rounded-2xl py-3 pr-11 pl-4 text-sm font-medium text-navy-900 outline-none transition-all shadow-sm">
+                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            </div>
+        </div>
+
+        <!-- أزرار التصفية حسب التصنيف (Tabs) -->
+        <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
+            <button onclick="setCategory('all')" data-cat="all" class="cat-btn active whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-navy-900 text-gold-400 border border-gold-500/40 shadow-md">
+                جميع الخدمات
+            </button>
+            <button onclick="setCategory('supplies')" data-cat="supplies" class="cat-btn whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                توريدات عمومية
+            </button>
+            <button onclick="setCategory('trade')" data-cat="trade" class="cat-btn whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                خدمات تجارية
+            </button>
+            <button onclick="setCategory('marketing')" data-cat="marketing" class="cat-btn whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                خدمات تسويق
+            </button>
+            <button onclick="setCategory('packages')" data-cat="packages" class="cat-btn whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200">
+                باقات الشركات
+            </button>
+        </div>
+
+        <!-- شبكة البطاقات (Services Grid) -->
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        <!-- حالة عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">لم نجد نتائج مطابقة لبحثك</h3>
+            <p class="text-slate-500 text-sm mt-1">جرب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً.</p>
+            <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 bg-navy-900 text-gold-400 rounded-xl text-sm font-bold hover:bg-navy-800 transition-colors">
+                عرض جميع الخدمات
+            </button>
+        </div>
+    </main>
+
+    <!-- قسم المميزات (Why Us) -->
+    <section id="features" class="bg-white border-t border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900">لماذا تختار الشركة المصرية؟</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">نجمع بين الخبرة التجارية الواسعة وسرعة التوريد وحلول التسويق الفعالة</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center font-black text-xl mb-4 shadow">1</div>
+                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">حدد احتياجاتك في السلة</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">اختر خدمات التوريد أو الباقات التجارية والتسويقية المناسبة لنشاطك وأضفها لسلة الطلبات.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-brand-cyan flex items-center justify-center font-black text-xl mb-4 shadow">2</div>
+                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">إرسال الطلب عبر واتساب أو الإيميل</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">سجل بياناتك وأرسل طلبك مباشرة عبر واتساب الشركة أو إلى بريدنا الإلكتروني بضغطة زر.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center font-black text-xl mb-4 shadow">3</div>
+                    <h3 class="text-lg font-extrabold text-navy-900 mb-2">سرعة التوريد والتنفيذ</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">يتواصل معك فريق المبيعات والتوريدات فوراً لتأكيد الطلب وبدء التنفيذ بأعلى جودة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer id="footer" class="bg-navy-950 text-slate-300 pt-14 pb-8 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800/80">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div id="footer-logo-container" class="w-12 h-12 rounded-full bg-navy-900 border border-gold-500 flex items-center justify-center overflow-hidden shrink-0">
+                        </div>
+                        <div>
+                            <span id="footer-brand-name" class="block text-lg font-black gold-text-gradient">الشركة المصرية للتجارة والتوريدات العمومية</span>
+                            <span class="text-xs text-slate-400 font-bold tracking-wider">EGYPTION COMPANY</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        خدمات التوريدات العمومية والتجارة والتسويق للشركات والمؤسسات والأنشطة التجارية في جميع أنحاء الجمهورية.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-400 font-bold mb-4">أقسام الموقع</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">كتالوج التوريدات والخدمات</a></li>
+                        <li><button onclick="openA4Modal()" class="hover:text-gold-400 transition-colors">آلية العمل والتعاقد</button></li>
+                        <li><button onclick="openCart()" class="hover:text-gold-400 transition-colors">سلة الطلبات وعرض السعر</button></li>
+                        <li><button onclick="openContactModal()" class="hover:text-gold-400 transition-colors">تواصل معنا</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-400 font-bold mb-4">تواصل معنا</h4>
+                    <p class="text-sm text-slate-400 mb-4">للطلبات السريعة، عروض الأسعار، والتعاقدات التجارية تواصل معنا مباشرة:</p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="openContactModal()" class="inline-flex items-center gap-2 gold-btn-gradient text-navy-950 font-black px-5 py-3 rounded-xl text-sm transition-all shadow-lg">
+                            <i data-lucide="headset" class="w-4 h-4"></i>
+                            <span>صفحة التواصل الكاملة</span>
+                        </button>
+                        <a href="https://maps.app.goo.gl/RcpE6hmQFrdr18u27" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/40 font-extrabold px-4 py-3 rounded-xl text-sm transition-all shadow-lg">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
+                            <span>موقعنا على الخريطة</span>
+                        </a>
+                        <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-3 rounded-xl text-sm transition-all shadow-lg">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span id="footer-whatsapp-display" dir="ltr">01508776124</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© <span id="current-year">2026</span> <span id="copyright-brand" class="text-gold-400 font-bold">الشركة المصرية للتجارة والتوريدات العمومية</span>. جميع الحقوق محفوظة.</p>
+                <p class="text-slate-500 font-semibold">EGYPTION COMPANY • للتجارة والتوريدات والتسويق</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- سلة المشتريات الجانبية (Interactive Cart Drawer) -->
+    <!-- ===================================================================== -->
+    <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- رأس السلة -->
+        <div class="p-5 bg-navy-900 text-white flex items-center justify-between border-b border-gold-500/30">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-400"></i>
+                <h3 class="font-extrabold text-lg">سلة الطلبات وعروض الأسعار</h3>
+            </div>
+            <button onclick="closeCart()" class="p-2 rounded-xl hover:bg-navy-800 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة (العناصر + النموذج) -->
+        <div class="flex-grow overflow-y-auto p-5 space-y-6">
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <!-- نموذج بيانات العميل لإتمام الطلب -->
+            <div id="checkout-form-section" class="hidden pt-4 border-t border-slate-200 space-y-4">
+                <h4 class="font-extrabold text-navy-900 text-sm flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-4 h-4 text-gold-600"></i>
+                    <span>بيانات العميل / الشركة الطالبة</span>
+                </h4>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">الاسم بالكامل أو اسم الشركة <span class="text-rose-500">*</span></label>
+                    <input type="text" id="customer-name" placeholder="مثال: شركة النور للتجارة / أ. محمد" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف / واتساب <span class="text-rose-500">*</span></label>
+                    <input type="tel" id="customer-phone" placeholder="01xxxxxxxxx" dir="ltr" class="w-full text-right rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني للعميل (اختياري)</label>
+                    <input type="email" id="customer-email" placeholder="example@domain.com" dir="ltr" class="w-full text-right rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">تفاصيل الكميات أو موقع التوريد (اختياري)</label>
+                    <textarea id="customer-notes" rows="2" placeholder="اكتب الكميات المطلوبة أو عنوان التسليم..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- تذييل السلة (الإجمالي وأزرار واتساب والإيميل) -->
+        <div id="cart-footer" class="p-5 bg-slate-50 border-t border-slate-200 space-y-3 hidden">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-slate-600 font-bold text-sm">الإجمالي التقديري:</span>
+                <span id="cart-total-price" class="text-2xl font-black text-navy-900">0 ج.م</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="checkoutViaWhatsApp()" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-5 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all active:scale-98">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>إرسال الطلب عبر واتساب</span>
+                </button>
+                <button id="email-checkout-btn" onclick="checkoutViaEmail()" class="w-full flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-gold-400 border border-gold-500/40 font-extrabold py-3 px-5 rounded-2xl shadow-lg transition-all active:scale-98 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    <span>إرسال الطلب عبر الإيميل</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- صفحة تواصل معنا (Contact Modal) -->
+    <!-- ===================================================================== -->
+    <div id="contact-modal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border border-gold-500/40 my-auto">
+            <!-- رأس النافذة -->
+            <div class="p-6 bg-navy-900 text-white flex items-center justify-between border-b border-gold-500/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg gold-text-gradient">تواصل معنا</h3>
+                        <p class="text-xs text-sky-300">الشركة المصرية للتجارة والتوريدات العمومية</p>
+                    </div>
+                </div>
+                <button onclick="closeContactModal()" class="p-2 rounded-xl hover:bg-navy-800 text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- محتوى بيانات التواصل -->
+            <div class="p-6 sm:p-8 space-y-6 bg-slate-50">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- التليفون الأرضي -->
+                    <a href="tel:0226058932" class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-slate-200 hover:border-gold-500 shadow-sm transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-400">التليفون الأرضي</span>
+                            <span class="block text-base font-black text-navy-900 mt-0.5" dir="ltr">0226058932</span>
+                        </div>
+                    </a>
+
+                    <!-- الموبايل / واتساب -->
+                    <button onclick="openDirectWhatsApp()" class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm transition-all text-right group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-400">الموبايل وواتساب</span>
+                            <span class="block text-base font-black text-navy-900 mt-0.5" dir="ltr">01508776124</span>
+                        </div>
+                    </button>
+
+                    <!-- البريد الإلكتروني -->
+                    <a href="mailto:egyptiancompany2027@gmail.com" class="sm:col-span-2 flex items-center gap-4 p-4 bg-white rounded-2xl border border-slate-200 hover:border-sky-500 shadow-sm transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="block text-xs font-bold text-slate-400">البريد الإلكتروني الرسمي</span>
+                            <span class="block text-sm sm:text-base font-black text-navy-900 mt-0.5 truncate" dir="ltr">egyptiancompany2027@gmail.com</span>
+                        </div>
+                    </a>
+
+                    <!-- الموقع الجغرافي (Google Maps) -->
+                    <a href="https://maps.app.goo.gl/RcpE6hmQFrdr18u27" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 flex items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-slate-200 hover:border-rose-500 shadow-sm transition-all group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400">موقع الشركة (Google Maps)</span>
+                                <span class="block text-sm sm:text-base font-black text-navy-900 mt-0.5">افتح موقعنا الجغرافي على الخريطة</span>
+                            </div>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-rose-600 transition-colors shrink-0"></i>
+                    </a>
+                </div>
+
+                <!-- منصات التواصل الاجتماعي -->
+                <div class="pt-2">
+                    <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-3">أو تواصل معنا عبر منصات التواصل الاجتماعي</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <!-- فيسبوك -->
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-sm shadow-md transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                            <span>فيسبوك</span>
+                        </a>
+
+                        <!-- انستجرام -->
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-95 text-white font-bold text-sm shadow-md transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span>انستجرام</span>
+                        </a>
+
+                        <!-- تليجرام -->
+                        <a href="https://t.me/+201508776124" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-[#229ED9] hover:bg-[#1e8ec4] text-white font-bold text-sm shadow-md transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            <span>تليجرام</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- صفحة آلية العمل والتعاقد بتصميم ورقة A4 رسمية (A4 Document Modal) -->
+    <!-- ===================================================================== -->
+    <div id="a4-modal" class="fixed inset-0 bg-navy-950/90 backdrop-blur-md z-50 hidden overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-[820px] mx-auto my-4">
+            <!-- شريط علوي للتحكم بالصفحة -->
+            <div class="flex items-center justify-between bg-navy-900 text-white px-5 py-3 rounded-2xl mb-4 border border-gold-500/30 shadow-lg">
+                <div class="flex items-center gap-2 text-sm font-bold text-gold-300">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>وثيقة آلية العمل والتعاقد الرسمية</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-navy-800 hover:bg-navy-700 text-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-slate-700 transition-colors">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>طباعة الورقة</span>
+                    </button>
+                    <button onclick="closeA4Modal()" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <span>إغلاق</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ورقة A4 الرسمية -->
+            <div class="bg-white text-navy-950 w-full min-h-[1080px] p-6 sm:p-12 md:p-14 rounded-sm shadow-2xl border-t-[10px] border-gold-500 relative overflow-hidden">
+                <!-- علامة مائية خفيفة في الخلفية -->
+                <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.03]">
+                    <div class="w-96 h-96" id="a4-watermark-logo"></div>
+                </div>
+
+                <!-- ترويسة الورقة: اسم الشركة فوق يمين واللوجو فوق شمال -->
+                <div class="relative z-10 flex items-center justify-between gap-4 pb-6 mb-8 border-b-2 border-gold-500/60">
+                    <!-- يمين: اسم الشركة -->
+                    <div class="text-right">
+                        <h2 class="text-xl sm:text-2xl font-black text-navy-900 leading-snug">
+                            الشركة المصرية للتجارة والتوريدات العمومية
+                        </h2>
+                        <p class="text-xs sm:text-sm font-extrabold text-gold-600 tracking-wide mt-1">
+                            EGYPTION COMPANY • للتسويق العقاري والتجارة والتوريدات والدعاية والإعلان
+                        </p>
+                    </div>
+
+                    <!-- شمال: اللوجو -->
+                    <div id="a4-header-logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-navy-900 border-2 border-gold-500 overflow-hidden shadow-md shrink-0">
+                    </div>
+                </div>
+
+                <!-- محتوى الورقة -->
+                <div class="relative z-10 space-y-8 text-slate-800 leading-relaxed">
+                    <!-- نبذة عننا -->
+                    <section class="bg-slate-50/90 p-5 sm:p-6 rounded-2xl border-r-4 border-gold-500">
+                        <h3 class="text-lg sm:text-xl font-black text-navy-900 mb-2 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                            <span>نبذة عننا :</span>
+                        </h3>
+                        <p class="text-sm sm:text-base font-semibold text-slate-700 leading-8">
+                            إيجيبتيون كومباني، شركة تسويق عقاري وتجارة وتوريدات عمومية ودعاية وإعلان في مصر. تعمل على الإعلانات الممولة والتصميم والمحتوى، بداية من الفكرة حتي النشر والتقرير.
+                        </p>
+                    </section>
+
+                    <!-- آلية العمل -->
+                    <section class="space-y-3">
+                        <h3 class="text-lg sm:text-xl font-black text-navy-900 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-cyan"></span>
+                            <span>آلية العمل:</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm sm:text-base font-semibold text-slate-800 pr-2">
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-black text-gold-600 shrink-0">١.</span>
+                                <span><strong class="text-navy-900">البريف:</strong> مكالمة قصيرة نحدد فيها المنتج والجمهور والعرض.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-black text-gold-600 shrink-0">٢.</span>
+                                <span><strong class="text-navy-900">العرض:</strong> ارسال عرض مكتوب فيه العمل والمدة والسعر قبل أي بداية.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-black text-gold-600 shrink-0">٣.</span>
+                                <span><strong class="text-navy-900">التنفيذ:</strong> أول نسخة خلال ٤٨ ساعة، ومعاها تعديلين.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-black text-gold-600 shrink-0">٤.</span>
+                                <span><strong class="text-navy-900">الموافقة:</strong> لا يوجد نشر قبل موافقة العميل.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-black text-gold-600 shrink-0">٥.</span>
+                                <span><strong class="text-navy-900">المتابعة:</strong> ننشر ونعدل الاستهداف، ونرسل تقرير أداء بعد أسبوع.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- التعاقد -->
+                    <section class="space-y-3">
+                        <h3 class="text-lg sm:text-xl font-black text-navy-900 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                            <span>التعاقد:</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm sm:text-base font-semibold text-slate-800 pr-2">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-black">•</span>
+                                <span>دفعة مقدمة تحدد قبل البدء، والباقي عند التسليم.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-black">•</span>
+                                <span>ميزانية الإعلان على العميل ومنفصلة عن أتعاب العمل.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-black">•</span>
+                                <span>التعديلات الهيكلية للإعلان تحسب وحدها.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-black">•</span>
+                                <span>ملكية التصاميم تنتقل للعميل بعد سداد كامل المبلغ.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-black">•</span>
+                                <span>الإلغاء بعد بدء التنفيذ: المقدمة غير مستردة.</span>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- تذييل الورقة الرسمية -->
+                <div class="relative z-10 mt-14 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-bold">
+                    <span>الشركة المصرية للتجارة والتوريدات العمومية - EGYPTION COMPANY</span>
+                    <span dir="ltr">01508776124 • 0226058932 • egyptiancompany2027@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي (JavaScript) -->
+    <!-- ===================================================================== -->
+    <script>
+        const OFFICIAL_SVG_LOGO = `
+            <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f9e28b"/>
+                        <stop offset="50%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#b59124"/>
+                    </linearGradient>
+                    <linearGradient id="cyanGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#148896"/>
+                        <stop offset="100%" stop-color="#38bdf8"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="150" cy="150" r="146" fill="#06182c"/>
+                <circle cx="150" cy="150" r="136" fill="none" stroke="url(#goldGrad)" stroke-width="6"/>
+                <path d="M126 95 A32 32 0 0 1 126 55" fill="none" stroke="url(#cyanGrad)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M115 103 A46 46 0 0 1 115 47" fill="none" stroke="url(#cyanGrad)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M174 95 A32 32 0 0 0 174 55" fill="none" stroke="url(#cyanGrad)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M185 103 A46 46 0 0 0 185 47" fill="none" stroke="url(#cyanGrad)" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="150,70 92,168 208,168" fill="url(#goldGrad)"/>
+                <polygon points="150,70 150,168 208,168" fill="#c79f28" opacity="0.55"/>
+                <path d="M88 168 L125 126 L152 146 L192 98 L180 90 L212 84 L208 116 L198 107 L153 163 L126 143 L103 168 Z" fill="#06182c"/>
+                <path d="M92 168 L125 130 L152 150 L194 99 L184 91 L210 86 L206 112 L198 105 L153 160 L126 140 L102 168 Z" fill="url(#cyanGrad)"/>
+                <polygon points="184,91 210,86 206,112 198,105 175,132 167,125 191,98" fill="url(#goldGrad)"/>
+                <text x="150" y="204" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="1.5">EGYPTION</text>
+                <text x="150" y="229" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5">COMPANY</text>
+            </svg>
+        `;
+
+        const DEFAULT_CONFIG = {
+            brandName: "الشركة المصرية للتجارة والتوريدات العمومية",
+            tagline: "خدمات التوريدات العمومية والتجارة والتسويق",
+            whatsappNumber: "201508776124",
+            web3formsKey: "",
+            displayPhone: "01508776124",
+            customLogo: "",
+            customBanner: "",
+            currency: "ج.م",
+            services: [
+                {
+                    id: "srv-1",
+                    title: "توريد مستلزمات ومعدات الشركات",
+                    category: "supplies",
+                    price: 5000,
+                    duration: "توريد خلال 48 ساعة",
+                    description: "توريد كافة المستلزمات المكتبية، الأجهزة، ومعدات التشغيل للشركات والمصانع بأعلى جودة وأسعار الجملة.",
+                    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+                    badge: "الأكثر طلباً"
+                },
+                {
+                    id: "srv-2",
+                    title: "توريدات غذائية واستهلاكية بالجملة",
+                    category: "supplies",
+                    price: 8500,
+                    duration: "توريد دوري أو فوري",
+                    description: "توفير السلع الغذائية والاستهلاكية للفنادق، المطاعم، والهيئات بأسعار تنافسية ومطابقة للمواصفات القياسية.",
+                    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+                    badge: "أسعار جملة"
+                },
+                {
+                    id: "srv-3",
+                    title: "إدارة سلاسل الإمداد والتوزيع التجاري",
+                    category: "trade",
+                    price: 6000,
+                    duration: "تعاقد شهري",
+                    description: "تنظيم عمليات النقل والتوزيع التجاري للمنتجات والبضائع لضمان وصولها للأسواق والعملاء في المواعيد المحددة.",
+                    image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=80",
+                    badge: "حلول تجارية"
+                },
+                {
+                    id: "srv-4",
+                    title: "حملات تسويق وترويج للمنتجات التجارية",
+                    category: "marketing",
+                    price: 4500,
+                    duration: "حملة متكاملة",
+                    description: "خطط تسويق وترويج شاملة لزيادة مبيعات المنتجات التجارية وفتح قنوات بيع جديدة في السوق المصري.",
+                    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+                    badge: "نمو المبيعات"
+                },
+                {
+                    id: "srv-5",
+                    title: "عقود توريد سنوية متكاملة للمؤسسات",
+                    category: "packages",
+                    price: 15000,
+                    duration: "عقد سنوي مرن",
+                    description: "تغطية شاملة لجميع احتياجات مؤسستك من التوريدات العمومية طوال العام مع تثبيت الأسعار وأولوية التنفيذ.",
+                    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+                    badge: "باقة VIP"
+                },
+                {
+                    id: "srv-6",
+                    title: "استشارات تجارية وفتح أسواق جديدة",
+                    category: "trade",
+                    price: 3000,
+                    duration: "دراسة وتنفيذ",
+                    description: "دراسة السوق وتوفير الموردين والموزعين المعتمدين لتوسيع نشاطك التجاري وزيادة حجم تعاملاتك.",
+                    image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+                    badge: "استشارات"
+                }
+            ]
+        };
+
+        const CATEGORY_LABELS = {
+            supplies: "توريدات عمومية",
+            trade: "خدمات تجارية",
+            marketing: "خدمات تسويق",
+            packages: "باقات الشركات"
+        };
+
+        let appState = {
+            config: null,
+            cart: [],
+            activeCategory: 'all',
+            searchQuery: ''
+        };
+
+        function initApp() {
+            const savedConfig = localStorage.getItem('egyptian_company_config_v2');
+            if (savedConfig) {
+                try {
+                    appState.config = { ...JSON.parse(JSON.stringify(DEFAULT_CONFIG)), ...JSON.parse(savedConfig) };
+                } catch (e) {
+                    appState.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+                }
+            } else {
+                appState.config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            }
+
+            const savedCart = localStorage.getItem('egyptian_company_cart_v1');
+            if (savedCart) {
+                try {
+                    appState.cart = JSON.parse(savedCart);
+                } catch (e) {
+                    appState.cart = [];
+                }
+            }
+
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            applyBrandUI();
+            renderServices();
+            updateCartUI();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setSafeText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function applyBrandUI() {
+            const cfg = appState.config;
+            setSafeText('page-title', `${cfg.brandName} | EGYPTION COMPANY`);
+            setSafeText('header-brand-name', cfg.brandName);
+            setSafeText('header-brand-tagline', cfg.tagline);
+            setSafeText('hero-title', cfg.brandName);
+            setSafeText('hero-subtitle', cfg.tagline);
+            setSafeText('footer-brand-name', cfg.brandName);
+            setSafeText('copyright-brand', cfg.brandName);
+
+            const cleanNum = (cfg.whatsappNumber || '201508776124').replace(/\D/g, '');
+            const localPhone = cleanNum.startsWith('20') ? '0' + cleanNum.slice(2) : (cfg.displayPhone || cleanNum);
+            setSafeText('hero-phone-display', localPhone);
+            setSafeText('banner-phone-display', localPhone);
+            setSafeText('footer-whatsapp-display', localPhone);
+
+            const callLink = document.getElementById('footer-call-link');
+            if (callLink) callLink.href = `tel:${localPhone}`;
+
+            const logoHTML = cfg.customLogo 
+                ? `<img src="${cfg.customLogo}" alt="${cfg.brandName}" class="w-full h-full object-cover">`
+                : OFFICIAL_SVG_LOGO;
+
+            ['header-logo-container', 'hero-logo-showcase', 'footer-logo-container', 'a4-header-logo', 'a4-watermark-logo'].forEach(containerId => {
+                const el = document.getElementById(containerId);
+                if (el) el.innerHTML = logoHTML;
+            });
+
+            const bannerWrapper = document.getElementById('custom-banner-wrapper');
+            const bannerImg = document.getElementById('custom-banner-img');
+            if (bannerWrapper && bannerImg) {
+                if (cfg.customBanner) {
+                    bannerImg.src = cfg.customBanner;
+                    bannerWrapper.classList.remove('hidden');
+                } else {
+                    bannerWrapper.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            const emptyState = document.getElementById('empty-state');
+            if (!grid || !emptyState) return;
+
+            const services = appState.config.services || [];
+            const filtered = services.filter(item => {
+                const matchCat = appState.activeCategory === 'all' || item.category === appState.activeCategory;
+                const query = appState.searchQuery.trim().toLowerCase();
+                const matchSearch = !query || 
+                    item.title.toLowerCase().includes(query) || 
+                    item.description.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(service => {
+                const inCart = appState.cart.find(c => c.id === service.id);
+                const catLabel = CATEGORY_LABELS[service.category] || 'خدمات عامة';
+                const fallbackImg = `https://placehold.co/800x500/06182c/d4af37?text=${encodeURIComponent(service.title)}`;
+
+                return `
+                    <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col card-hover shadow-sm">
+                        <div class="relative h-52 bg-navy-900 overflow-hidden group">
+                            <img src="${service.image || fallbackImg}" 
+                                 onerror="this.src='${fallbackImg}'"
+                                 alt="${service.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+                            <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
+                                <span class="bg-navy-900/95 backdrop-blur-md text-gold-400 border border-gold-500/40 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-sm">
+                                    ${catLabel}
+                                </span>
+                                ${service.badge ? `<span class="gold-btn-gradient text-navy-950 text-xs font-black px-2.5 py-1 rounded-xl shadow">${service.badge}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-xs text-brand-cyan font-bold mb-2">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                <span>${service.duration || 'تنفيذ وتوريد فوري'}</span>
+                            </div>
+
+                            <h3 class="text-lg font-extrabold text-navy-900 mb-2 leading-snug">
+                                ${service.title}
+                            </h3>
+
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                                ${service.description}
+                            </p>
+
+                            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="block text-[11px] text-slate-400 font-bold">تبدأ من</span>
+                                    <span class="text-xl font-black text-navy-900">${Number(service.price).toLocaleString()} <span class="text-xs font-bold text-gold-600">${appState.config.currency}</span></span>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <button onclick="quickOrderSingle('${service.id}')" title="طلب سريع عبر واتساب"
+                                        class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 transition-colors">
+                                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    </button>
+
+                                    <button onclick="addToCart('${service.id}')" 
+                                        class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-extrabold text-sm transition-all shadow-sm active:scale-95 ${inCart ? 'bg-navy-800 text-gold-400 border border-gold-500/40' : 'gold-btn-gradient text-navy-950'}">
+                                        <i data-lucide="${inCart ? 'check' : 'plus'}" class="w-4 h-4"></i>
+                                        <span>${inCart ? `في السلة (${inCart.qty})` : 'أضف للطلب'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setCategory(cat) {
+            appState.activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-navy-900 text-gold-400 border border-gold-500/40 shadow-md';
+                } else {
+                    btn.className = 'cat-btn whitespace-nowrap px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-slate-700 hover:bg-slate-100 border border-slate-200';
+                }
+            });
+            renderServices();
+        }
+
+        function filterServices() {
+            const input = document.getElementById('search-input');
+            appState.searchQuery = input ? input.value : '';
+            renderServices();
+        }
+
+        function resetFilters() {
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            appState.searchQuery = '';
+            setCategory('all');
+        }
+
+        function addToCart(serviceId) {
+            const service = appState.config.services.find(s => s.id === serviceId);
+            if (!service) return;
+
+            const existing = appState.cart.find(item => item.id === serviceId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                appState.cart.push({
+                    id: service.id,
+                    title: service.title,
+                    price: Number(service.price),
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            renderServices();
+            showToast(`تمت إضافة "${service.title}" إلى سلة الطلبات`);
+        }
+
+        function updateCartQty(serviceId, delta) {
+            const idx = appState.cart.findIndex(item => item.id === serviceId);
+            if (idx === -1) return;
+
+            appState.cart[idx].qty += delta;
+            if (appState.cart[idx].qty <= 0) {
+                appState.cart.splice(idx, 1);
+            }
+
+            saveCart();
+            updateCartUI();
+            renderServices();
+        }
+
+        function saveCart() {
+            localStorage.setItem('egyptian_company_cart_v1', JSON.stringify(appState.cart));
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const formSection = document.getElementById('checkout-form-section');
+            const footer = document.getElementById('cart-footer');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalItems = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = appState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            if (badge) badge.textContent = totalItems;
+
+            if (!container || !formSection || !footer) return;
+
+            if (appState.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-bold text-navy-900">سلة الطلبات فارغة حالياً</p>
+                        <p class="text-xs text-slate-400 mt-1">اختر خدمات التوريد أو التسويق من الكتالوج لإضافتها هنا</p>
+                    </div>
+                `;
+                formSection.classList.add('hidden');
+                footer.classList.add('hidden');
+            } else {
+                container.innerHTML = appState.cart.map(item => `
+                    <div class="flex items-center justify-between gap-3 p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-navy-900 text-sm">${item.title}</h4>
+                            <span class="text-xs font-extrabold text-gold-600">${(item.price * item.qty).toLocaleString()} ${appState.config.currency}</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-1">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">-</button>
+                            <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                formSection.classList.remove('hidden');
+                footer.classList.remove('hidden');
+                if (totalEl) totalEl.textContent = `${totalPrice.toLocaleString()} ${appState.config.currency}`;
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openCart() {
+            document.getElementById('cart-backdrop')?.classList.remove('hidden');
+            document.getElementById('cart-drawer')?.classList.remove('-translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-backdrop')?.classList.add('hidden');
+            document.getElementById('cart-drawer')?.classList.add('-translate-x-full');
+        }
+
+        function checkoutViaWhatsApp() {
+            const name = document.getElementById('customer-name')?.value.trim() || '';
+            const phone = document.getElementById('customer-phone')?.value.trim() || '';
+            const notes = document.getElementById('customer-notes')?.value.trim() || '';
+
+            if (!name || !phone) {
+                showToast('يرجى إدخال الاسم ورقم الهاتف لإرسال الطلب', 'error');
+                return;
+            }
+
+            const totalPrice = appState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const itemsText = appState.cart.map((item, i) => 
+                `${i + 1}. *${item.title}* (الكمية/العدد: ${item.qty}) - ${(item.price * item.qty).toLocaleString()} ${appState.config.currency}`
+            ).join('\n');
+
+            let message = `السلام عليكم، *${appState.config.brandName}*\n`;
+            message += `أرغب في طلب الخدمات / التوريدات التالية:\n\n`;
+            message += `${itemsText}\n\n`;
+            message += `💰 *الإجمالي التقديري:* ${totalPrice.toLocaleString()} ${appState.config.currency}\n`;
+            message += `──────────────────\n`;
+            message += `👤 *الاسم / الشركة:* ${name}\n`;
+            message += `📱 *رقم التواصل:* ${phone}\n`;
+            if (notes) {
+                message += `📝 *ملاحظات وتفاصيل:* ${notes}\n`;
+            }
+
+            const waNumber = appState.config.whatsappNumber.replace(/\D/g, '');
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // إرسال الطلب عبر الإيميل مباشرة باستخدام Web3Forms API
+        async function checkoutViaEmail() {
+            const name = document.getElementById('customer-name')?.value.trim() || '';
+            const phone = document.getElementById('customer-phone')?.value.trim() || '';
+            const customerEmail = document.getElementById('customer-email')?.value.trim() || '';
+            const notes = document.getElementById('customer-notes')?.value.trim() || '';
+
+            if (!name || !phone) {
+                showToast('يرجى إدخال الاسم ورقم الهاتف لإرسال الطلب', 'error');
+                return;
+            }
+
+            const accessKey = (appState.config.web3formsKey || '').trim();
+            if (!accessKey) {
+                showToast('يرجى إضافة مفتاح ربط الإيميل (Web3Forms Key) من لوحة إدارة الموقع أولاً', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('email-checkout-btn');
+            const originalHTML = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span>جاري إرسال الطلب للإيميل...</span>`;
+            }
+
+            const totalPrice = appState.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const itemsSummary = appState.cart.map((item, i) => 
+                `${i + 1}. ${item.title} (الكمية: ${item.qty}) - ${(item.price * item.qty).toLocaleString()} ${appState.config.currency}`
+            ).join('\n');
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        access_key: accessKey,
+                        subject: `طلب توريد / خدمة جديد من ${name} - ${appState.config.brandName}`,
+                        from_name: appState.config.brandName,
+                        "اسم_العميل_أو_الشركة": name,
+                        "رقم_الهاتف": phone,
+                        "بريد_العميل": customerEmail || "غير مسجل",
+                        "الخدمات_المطلوبة": itemsSummary,
+                        "الإجمالي_التقديري": `${totalPrice.toLocaleString()} ${appState.config.currency}`,
+                        "ملاحظات_إضافية": notes || "لا يوجد"
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showToast('تم إرسال طلبك بنجاح إلى بريد الشركة الإلكتروني!');
+                    appState.cart = [];
+                    saveCart();
+                    updateCartUI();
+                    renderServices();
+                    closeCart();
+                } else {
+                    showToast('تعذر إرسال الإيميل، تأكد من صحة مفتاح Web3Forms', 'error');
+                }
+            } catch (error) {
+                showToast('حدث خطأ في الاتصال بالشبكة أثناء إرسال الإيميل', 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        }
+
+        function quickOrderSingle(serviceId) {
+            const service = appState.config.services.find(s => s.id === serviceId);
+            if (!service) return;
+
+            const message = `السلام عليكم *${appState.config.brandName}*، أرغب في الاستفسار وطلب عرض سعر لـ:\n*${service.title}*\n(السعر المعلن: ${service.price} ${appState.config.currency})`;
+            const waNumber = appState.config.whatsappNumber.replace(/\D/g, '');
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function openDirectWhatsApp() {
+            const message = `السلام عليكم *${appState.config.brandName}*، أرغب في الاستفسار عن خدمات التوريدات العمومية والتجارة والتسويق.`;
+            const waNumber = appState.config.whatsappNumber.replace(/\D/g, '');
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function openContactModal() {
+            document.getElementById('contact-modal')?.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal')?.classList.add('hidden');
+        }
+
+        function openA4Modal() {
+            document.getElementById('a4-modal')?.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeA4Modal() {
+            document.getElementById('a4-modal')?.classList.add('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-rose-600 text-white' : 'bg-navy-900 text-gold-300 border border-gold-500/40';
+            toast.className = `${bgColor} px-4 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            if (window.lucide) lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
